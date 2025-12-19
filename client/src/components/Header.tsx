@@ -1,5 +1,15 @@
-import { Zap, Search, Settings, Moon, Sun } from "lucide-react";
-import { useState, useEffect } from "react";
+import { Zap, Search, Settings, Moon, Sun, LogOut } from "lucide-react";
+import { useAuth } from "@/hooks/use-auth";
+import { useTheme } from "@/hooks/use-theme";
+import { useLocation } from "wouter";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Button } from "@/components/ui/button";
 
 const navTabs = ["Top", "Trending", "Most Visited", "Gainers", "Most Active", "Sentiment", "Compare"];
 
@@ -20,22 +30,21 @@ export function Header({
   search,
   onSearchChange,
 }: HeaderProps) {
-  const [isDark, setIsDark] = useState(true);
+  const { isDark, toggleTheme } = useTheme();
+  const { isAuthenticated, user, logout } = useAuth();
+  const [, setLocation] = useLocation();
 
-  useEffect(() => {
-    if (isDark) {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-  }, [isDark]);
+  const handleLogout = async () => {
+    await logout();
+    setLocation("/");
+  };
 
   return (
     <header className="border-b border-white/5 bg-background/50 backdrop-blur-xl sticky top-0 z-50">
       <div className="max-w-full px-4 sm:px-6 lg:px-8 py-4 space-y-4">
         {/* Top Row: Logo + Search + Toggles */}
         <div className="flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 cursor-pointer" onClick={() => setLocation("/")}>
             <div className="bg-gradient-to-tr from-primary to-purple-500 p-2 rounded-lg shadow-lg shadow-primary/20">
               <Zap className="w-5 h-5 text-white fill-white" />
             </div>
@@ -77,17 +86,44 @@ export function Header({
 
             {/* Dark Mode Toggle */}
             <button
-              onClick={() => setIsDark(!isDark)}
+              onClick={toggleTheme}
               className="p-2 rounded-lg bg-white/5 border border-white/10 text-muted-foreground hover:text-foreground transition-colors"
               title={isDark ? "Light mode" : "Dark mode"}
             >
               {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
 
-            {/* Settings */}
-            <button className="p-2 rounded-lg bg-white/5 border border-white/10 text-muted-foreground hover:text-foreground transition-colors" title="Settings">
-              <Settings className="w-4 h-4" />
-            </button>
+            {/* Settings & User Menu */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button className="p-2 rounded-lg bg-white/5 border border-white/10 text-muted-foreground hover:text-foreground transition-colors" title="Settings">
+                  <Settings className="w-4 h-4" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                {isAuthenticated && user ? (
+                  <>
+                    <div className="px-2 py-1.5">
+                      <p className="text-sm font-semibold text-foreground">{user.username}</p>
+                      <p className="text-xs text-muted-foreground">{user.email}</p>
+                    </div>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem onClick={() => setLocation("/settings")}>
+                      Settings
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem onClick={handleLogout} className="text-red-400 cursor-pointer">
+                      <LogOut className="w-4 h-4 mr-2" />
+                      Logout
+                    </DropdownMenuItem>
+                  </>
+                ) : (
+                  <DropdownMenuItem onClick={() => setLocation("/settings")}>
+                    Login / Register
+                  </DropdownMenuItem>
+                )}
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </div>
 
