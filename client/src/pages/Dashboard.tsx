@@ -2,6 +2,8 @@ import { useMarketData, useTopGainers, useMarketSentiment, type MarketItem } fro
 import { CryptoTable } from "@/components/CryptoTable";
 import { MarketOverviewCards } from "@/components/MarketOverviewCards";
 import { InsightsBar } from "@/components/InsightsBar";
+import { AdvancedInsights } from "@/components/AdvancedInsights";
+import { CryptoNews } from "@/components/CryptoNews";
 import { Header } from "@/components/Header";
 import { AlertCircle } from "lucide-react";
 import { motion } from "framer-motion";
@@ -130,6 +132,33 @@ export default function Dashboard() {
         >
           <InsightsBar data={filteredData} />
         </motion.div>
+
+        {/* Advanced Insights & News Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Advanced Insights */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.15 }}
+            className="lg:col-span-2"
+          >
+            <AdvancedInsights data={filteredData} />
+          </motion.div>
+
+          {/* Live News */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.2 }}
+            className="space-y-4"
+          >
+            <h3 className="text-lg font-semibold text-white flex items-center gap-2">
+              <span className="text-xl">📰</span>
+              Live Crypto News
+            </h3>
+            <CryptoNews />
+          </motion.div>
+        </div>
 
         {/* Main Crypto Table Section */}
         <motion.section
