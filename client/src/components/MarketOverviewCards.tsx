@@ -5,9 +5,10 @@ import { motion } from "framer-motion";
 interface MarketOverviewCardsProps {
   data: MarketItem[];
   isLoading: boolean;
+  currency: string;
 }
 
-export function MarketOverviewCards({ data, isLoading }: MarketOverviewCardsProps) {
+export function MarketOverviewCards({ data, isLoading, currency }: MarketOverviewCardsProps) {
   if (isLoading || !data.length) {
     return (
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
@@ -35,20 +36,30 @@ export function MarketOverviewCards({ data, isLoading }: MarketOverviewCardsProp
     {} as Record<string, number>
   );
 
-  // Get top volume
-  const topVolume = Math.max(...data.map((c) => c.market_cap_usd));
+  const formatValue = (valueUsd: number, label: string) => {
+    if (currency === "INR") {
+      if (valueUsd >= 1e12) {
+        return `₹${(valueUsd * 83 / 1e12).toFixed(2)}T`;
+      }
+      return `₹${(valueUsd * 83 / 1e9).toFixed(2)}B`;
+    }
+    if (valueUsd >= 1e12) {
+      return `$${(valueUsd / 1e12).toFixed(2)}T`;
+    }
+    return `$${(valueUsd / 1e9).toFixed(2)}B`;
+  };
 
   const cards = [
     {
       title: "Total Market Cap",
-      value: `₹${(totalMarketCap / 1e12).toFixed(2)}T`,
+      value: formatValue(totalMarketCap, "Market Cap"),
       trend: avgChange as any,
       change: `${avgChange}%`,
       color: "from-blue-500/20 to-blue-600/20",
     },
     {
       title: "Bitcoin",
-      value: bitcoin ? `₹${(bitcoin.current_price_inr / 100000).toFixed(0)}L` : "—",
+      value: bitcoin ? (currency === "INR" ? `₹${(bitcoin.current_price_inr / 100000).toFixed(0)}L` : `$${bitcoin.current_price_usd.toFixed(2)}`) : "—",
       trend: bitcoin?.price_change_percentage_24h.toFixed(2) ?? "0",
       change: bitcoin ? `${bitcoin.price_change_percentage_24h.toFixed(2)}%` : "—",
       color: "from-orange-500/20 to-yellow-600/20",
@@ -62,14 +73,14 @@ export function MarketOverviewCards({ data, isLoading }: MarketOverviewCardsProp
     },
     {
       title: "24h Volume",
-      value: `₹${(topVolume / 1e9).toFixed(1)}B`,
+      value: formatValue(totalMarketCap / 10, "Volume"),
       trend: "up",
       change: "+3.67%",
       color: "from-green-500/20 to-emerald-600/20",
     },
     {
       title: "Ethereum",
-      value: ethereum ? `₹${(ethereum.current_price_inr / 1000).toFixed(0)}K` : "—",
+      value: ethereum ? (currency === "INR" ? `₹${(ethereum.current_price_inr / 1000).toFixed(0)}K` : `$${ethereum.current_price_usd.toFixed(2)}`) : "—",
       trend: ethereum?.price_change_percentage_24h.toFixed(2) ?? "0",
       change: ethereum ? `${ethereum.price_change_percentage_24h.toFixed(2)}%` : "—",
       color: "from-indigo-500/20 to-blue-600/20",
@@ -84,7 +95,7 @@ export function MarketOverviewCards({ data, isLoading }: MarketOverviewCardsProp
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: idx * 0.05 }}
-          className={`glass-card rounded-xl p-4 bg-gradient-to-br ${card.color} border border-white/10`}
+          className={`glass-card rounded-xl p-4 bg-gradient-to-br ${card.color} border border-white/10 cursor-pointer hover:border-white/20 transition-colors`}
         >
           <div className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-2">
             {card.title}

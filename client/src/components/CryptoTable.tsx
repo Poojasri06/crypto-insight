@@ -7,9 +7,10 @@ import { motion } from "framer-motion";
 interface CryptoTableProps {
   data: MarketItem[];
   isLoading: boolean;
+  currency: string;
 }
 
-export function CryptoTable({ data, isLoading }: CryptoTableProps) {
+export function CryptoTable({ data, isLoading, currency }: CryptoTableProps) {
   if (isLoading) {
     return (
       <div className="space-y-4">
@@ -20,6 +21,28 @@ export function CryptoTable({ data, isLoading }: CryptoTableProps) {
     );
   }
 
+  if (!data || data.length === 0) {
+    return (
+      <div className="glass-card rounded-2xl p-8 border border-white/5 text-center">
+        <p className="text-muted-foreground">No coins found matching your criteria.</p>
+      </div>
+    );
+  }
+
+  const formatPrice = (priceUsd: number, priceInr: number) => {
+    if (currency === "INR") {
+      return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(priceInr);
+    }
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2 }).format(priceUsd);
+  };
+
+  const formatMarketCap = (capUsd: number) => {
+    if (currency === "INR") {
+      return `₹${(capUsd * 83 / 1e9).toFixed(2)}B`;
+    }
+    return `$${(capUsd / 1e9).toFixed(2)}B`;
+  };
+
   return (
     <div className="w-full overflow-hidden rounded-2xl glass-card border border-white/5">
       <div className="overflow-x-auto">
@@ -28,8 +51,9 @@ export function CryptoTable({ data, isLoading }: CryptoTableProps) {
             <tr className="border-b border-white/5 bg-white/[0.02]">
               <th className="p-4 pl-6 text-xs font-medium text-muted-foreground uppercase tracking-wider">Rank</th>
               <th className="p-4 text-xs font-medium text-muted-foreground uppercase tracking-wider">Asset</th>
-              <th className="p-4 text-xs font-medium text-muted-foreground uppercase tracking-wider text-right">Price (USD)</th>
-              <th className="p-4 text-xs font-medium text-muted-foreground uppercase tracking-wider text-right">Price (INR)</th>
+              <th className="p-4 text-xs font-medium text-muted-foreground uppercase tracking-wider text-right">
+                Price ({currency})
+              </th>
               <th className="p-4 text-xs font-medium text-muted-foreground uppercase tracking-wider text-right">1h %</th>
               <th className="p-4 text-xs font-medium text-muted-foreground uppercase tracking-wider text-right">24h %</th>
               <th className="p-4 text-xs font-medium text-muted-foreground uppercase tracking-wider text-right hidden md:table-cell">Market Cap</th>
@@ -61,10 +85,7 @@ export function CryptoTable({ data, isLoading }: CryptoTableProps) {
                   </div>
                 </td>
                 <td className="p-4 text-right font-mono text-sm font-bold text-foreground">
-                  {new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2 }).format(item.current_price_usd)}
-                </td>
-                <td className="p-4 text-right font-mono text-sm text-muted-foreground">
-                  {new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(item.current_price_inr)}
+                  {formatPrice(item.current_price_usd, item.current_price_inr)}
                 </td>
                 <td className="p-4 text-right text-sm text-muted-foreground">
                   <span className="text-gray-400">-</span>
@@ -81,7 +102,7 @@ export function CryptoTable({ data, isLoading }: CryptoTableProps) {
                   </div>
                 </td>
                 <td className="p-4 text-right font-mono text-sm text-muted-foreground hidden md:table-cell">
-                  ${(item.market_cap_usd / 1e9).toFixed(2)}B
+                  {formatMarketCap(item.market_cap_usd)}
                 </td>
                 <td className="p-4 text-right font-mono text-sm text-muted-foreground hidden lg:table-cell">
                   ${(item.market_cap_usd / 1e9).toFixed(2)}B

@@ -1,13 +1,26 @@
 import { Zap, Search, Settings, Moon, Sun } from "lucide-react";
 import { useState, useEffect } from "react";
-import { Button } from "@/components/ui/button";
 
 const navTabs = ["Top", "Trending", "Most Visited", "Gainers", "Most Active", "Sentiment", "Compare"];
 
-export function Header() {
-  const [activeTab, setActiveTab] = useState("Top");
+interface HeaderProps {
+  activeTab: string;
+  onTabChange: (tab: string) => void;
+  currency: string;
+  onCurrencyChange: (currency: string) => void;
+  search: string;
+  onSearchChange: (search: string) => void;
+}
+
+export function Header({
+  activeTab,
+  onTabChange,
+  currency,
+  onCurrencyChange,
+  search,
+  onSearchChange,
+}: HeaderProps) {
   const [isDark, setIsDark] = useState(true);
-  const [currency, setCurrency] = useState("USD");
 
   useEffect(() => {
     if (isDark) {
@@ -21,7 +34,7 @@ export function Header() {
     <header className="border-b border-white/5 bg-background/50 backdrop-blur-xl sticky top-0 z-50">
       <div className="max-w-full px-4 sm:px-6 lg:px-8 py-4 space-y-4">
         {/* Top Row: Logo + Search + Toggles */}
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <div className="bg-gradient-to-tr from-primary to-purple-500 p-2 rounded-lg shadow-lg shadow-primary/20">
               <Zap className="w-5 h-5 text-white fill-white" />
@@ -34,13 +47,15 @@ export function Header() {
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 flex-wrap justify-end">
             {/* Search */}
-            <div className="hidden md:flex items-center gap-2 px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-xs text-muted-foreground">
+            <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-sm text-muted-foreground focus-within:border-primary transition-colors">
               <Search className="w-4 h-4" />
               <input 
                 type="text" 
                 placeholder="Search coins..." 
+                value={search}
+                onChange={(e) => onSearchChange(e.target.value)}
                 className="bg-transparent border-0 outline-none text-white w-32 placeholder-muted-foreground"
               />
             </div>
@@ -50,7 +65,7 @@ export function Header() {
               {["USD", "INR"].map((c) => (
                 <button
                   key={c}
-                  onClick={() => setCurrency(c)}
+                  onClick={() => onCurrencyChange(c)}
                   className={`px-3 py-1 rounded text-xs font-medium transition-colors ${
                     currency === c ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
                   }`}
@@ -64,12 +79,13 @@ export function Header() {
             <button
               onClick={() => setIsDark(!isDark)}
               className="p-2 rounded-lg bg-white/5 border border-white/10 text-muted-foreground hover:text-foreground transition-colors"
+              title={isDark ? "Light mode" : "Dark mode"}
             >
               {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
 
             {/* Settings */}
-            <button className="p-2 rounded-lg bg-white/5 border border-white/10 text-muted-foreground hover:text-foreground transition-colors">
+            <button className="p-2 rounded-lg bg-white/5 border border-white/10 text-muted-foreground hover:text-foreground transition-colors" title="Settings">
               <Settings className="w-4 h-4" />
             </button>
           </div>
@@ -80,7 +96,7 @@ export function Header() {
           {navTabs.map((tab) => (
             <button
               key={tab}
-              onClick={() => setActiveTab(tab)}
+              onClick={() => onTabChange(tab)}
               className={`px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors border-b-2 ${
                 activeTab === tab
                   ? "border-primary text-primary"
