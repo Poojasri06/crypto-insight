@@ -1,17 +1,15 @@
 import { useMarketData, useTopGainers, useMarketSentiment } from "@/hooks/use-market";
 import { CryptoTable } from "@/components/CryptoTable";
-import { MetricCard } from "@/components/MetricCard";
+import { MarketOverviewCards } from "@/components/MarketOverviewCards";
+import { InsightsBar } from "@/components/InsightsBar";
 import { Header } from "@/components/Header";
-import { TrendingUp, BarChart3, Globe, AlertCircle } from "lucide-react";
+import { AlertCircle } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function Dashboard() {
   const { data: marketData, isLoading, error } = useMarketData();
   const { data: topGainer } = useTopGainers();
   const { sentiment } = useMarketSentiment();
-
-  // Loading state placeholder if needed, though individual components handle their own loading often.
-  // We'll let the skeleton loaders in components do the work for a better UX.
 
   if (error) {
     return (
@@ -37,71 +35,45 @@ export default function Dashboard() {
     <div className="min-h-screen bg-background text-foreground font-sans">
       <Header />
       
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        {/* Intro Section */}
-        <div className="space-y-2">
-          <motion.h1 
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="text-3xl font-bold tracking-tight text-white"
-          >
-            Market Overview
-          </motion.h1>
-          <motion.p 
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-muted-foreground"
-          >
-            Real-time cryptocurrency insights and sentiment analysis.
-          </motion.p>
-        </div>
+      <main className="max-w-full px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        {/* Market Overview Cards */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+        >
+          <MarketOverviewCards data={marketData || []} isLoading={isLoading} />
+        </motion.div>
 
-        {/* Metrics Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <MetricCard
-            title="Market Sentiment"
-            value={sentiment.charAt(0).toUpperCase() + sentiment.slice(1)}
-            icon={<BarChart3 className="w-5 h-5" />}
-            trend="neutral"
-            trendValue="Stable"
-            delay={0.1}
-            className={
-              sentiment === "positive" ? "border-green-500/20 bg-green-500/5" :
-              sentiment === "negative" ? "border-red-500/20 bg-red-500/5" : undefined
-            }
-          />
-          
-          <MetricCard
-            title="Top Gainer (24h)"
-            value={topGainer ? topGainer.name : "—"}
-            trendValue={topGainer ? `${topGainer.price_change_percentage_24h.toFixed(2)}%` : "—"}
-            trend={topGainer && topGainer.price_change_percentage_24h > 0 ? "up" : "down"}
-            icon={<TrendingUp className="w-5 h-5" />}
-            delay={0.2}
-          />
-          
-          <MetricCard
-            title="Active Assets"
-            value={marketData ? marketData.length : 0}
-            trend="up"
-            trendValue="Updated just now"
-            icon={<Globe className="w-5 h-5" />}
-            delay={0.3}
-          />
-        </div>
+        {/* Insights Bar */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.1 }}
+        >
+          <InsightsBar />
+        </motion.div>
 
-        {/* Main Table */}
-        <section className="space-y-4">
+        {/* Main Crypto Table Section */}
+        <motion.section
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.2 }}
+          className="space-y-4"
+        >
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-white">Live Prices</h2>
-            <div className="text-xs text-muted-foreground">
-              Auto-refreshing every 30s
+            <div>
+              <h2 className="text-2xl font-bold text-white">Live Prices</h2>
+              <p className="text-sm text-muted-foreground mt-1">Real-time market data updates every 3 seconds</p>
+            </div>
+            <div className="text-xs text-muted-foreground bg-green-500/10 border border-green-500/20 px-3 py-1.5 rounded-full">
+              <span className="inline-block w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></span>
+              Live Updates
             </div>
           </div>
           
           <CryptoTable data={marketData || []} isLoading={isLoading} />
-        </section>
+        </motion.section>
       </main>
     </div>
   );

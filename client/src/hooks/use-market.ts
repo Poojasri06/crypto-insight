@@ -32,8 +32,8 @@ export function useMarketData() {
       }
       return marketResponseSchema.parse(await res.json());
     },
-    refetchInterval: 30000, // 30 seconds polling
-    staleTime: 10000,
+    refetchInterval: 3000, // 3 seconds polling
+    staleTime: 1000,
   });
 }
 

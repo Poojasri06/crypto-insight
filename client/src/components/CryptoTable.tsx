@@ -26,11 +26,14 @@ export function CryptoTable({ data, isLoading }: CryptoTableProps) {
         <table className="w-full text-left border-collapse">
           <thead>
             <tr className="border-b border-white/5 bg-white/[0.02]">
-              <th className="p-4 pl-6 text-xs font-medium text-muted-foreground uppercase tracking-wider">Asset</th>
+              <th className="p-4 pl-6 text-xs font-medium text-muted-foreground uppercase tracking-wider">Rank</th>
+              <th className="p-4 text-xs font-medium text-muted-foreground uppercase tracking-wider">Asset</th>
               <th className="p-4 text-xs font-medium text-muted-foreground uppercase tracking-wider text-right">Price (USD)</th>
               <th className="p-4 text-xs font-medium text-muted-foreground uppercase tracking-wider text-right">Price (INR)</th>
-              <th className="p-4 text-xs font-medium text-muted-foreground uppercase tracking-wider text-right">24h Change</th>
+              <th className="p-4 text-xs font-medium text-muted-foreground uppercase tracking-wider text-right">1h %</th>
+              <th className="p-4 text-xs font-medium text-muted-foreground uppercase tracking-wider text-right">24h %</th>
               <th className="p-4 text-xs font-medium text-muted-foreground uppercase tracking-wider text-right hidden md:table-cell">Market Cap</th>
+              <th className="p-4 text-xs font-medium text-muted-foreground uppercase tracking-wider text-right hidden lg:table-cell">Volume (24h)</th>
               <th className="p-4 pr-6 text-xs font-medium text-muted-foreground uppercase tracking-wider text-right">Sentiment</th>
             </tr>
           </thead>
@@ -43,22 +46,28 @@ export function CryptoTable({ data, isLoading }: CryptoTableProps) {
                 transition={{ duration: 0.3, delay: index * 0.05 }}
                 className="group hover:bg-white/[0.02] transition-colors"
               >
-                <td className="p-4 pl-6">
+                <td className="p-4 pl-6 text-sm font-medium text-muted-foreground">
+                  {index + 1}
+                </td>
+                <td className="p-4">
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xs border border-primary/20">
                       {item.symbol.substring(0, 1).toUpperCase()}
                     </div>
                     <div>
-                      <div className="font-medium text-foreground">{item.name}</div>
+                      <div className="font-medium text-foreground text-sm">{item.name}</div>
                       <div className="text-xs text-muted-foreground uppercase">{item.symbol}</div>
                     </div>
                   </div>
                 </td>
-                <td className="p-4 text-right font-mono text-sm">
-                  {new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(item.current_price_usd)}
+                <td className="p-4 text-right font-mono text-sm font-bold text-foreground">
+                  {new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2 }).format(item.current_price_usd)}
                 </td>
                 <td className="p-4 text-right font-mono text-sm text-muted-foreground">
                   {new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(item.current_price_inr)}
+                </td>
+                <td className="p-4 text-right text-sm text-muted-foreground">
+                  <span className="text-gray-400">-</span>
                 </td>
                 <td className="p-4 text-right">
                   <div className={cn(
@@ -72,6 +81,9 @@ export function CryptoTable({ data, isLoading }: CryptoTableProps) {
                   </div>
                 </td>
                 <td className="p-4 text-right font-mono text-sm text-muted-foreground hidden md:table-cell">
+                  ${(item.market_cap_usd / 1e9).toFixed(2)}B
+                </td>
+                <td className="p-4 text-right font-mono text-sm text-muted-foreground hidden lg:table-cell">
                   ${(item.market_cap_usd / 1e9).toFixed(2)}B
                 </td>
                 <td className="p-4 pr-6 text-right">
