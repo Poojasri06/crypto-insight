@@ -61,22 +61,22 @@ export default function Dashboard() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <MetricCard
             title="Market Sentiment"
-            value={sentiment}
+            value={sentiment.charAt(0).toUpperCase() + sentiment.slice(1)}
             icon={<BarChart3 className="w-5 h-5" />}
             trend="neutral"
             trendValue="Stable"
             delay={0.1}
             className={
-              sentiment === "Positive" ? "border-green-500/20 bg-green-500/5" :
-              sentiment === "Negative" ? "border-red-500/20 bg-red-500/5" : undefined
+              sentiment === "positive" ? "border-green-500/20 bg-green-500/5" :
+              sentiment === "negative" ? "border-red-500/20 bg-red-500/5" : undefined
             }
           />
           
           <MetricCard
             title="Top Gainer (24h)"
-            value={topGainer ? topGainer.name : "Loading..."}
-            trendValue={topGainer ? `${topGainer.price_change_percentage_24h.toFixed(2)}%` : undefined}
-            trend="up"
+            value={topGainer ? topGainer.name : "—"}
+            trendValue={topGainer ? `${topGainer.price_change_percentage_24h.toFixed(2)}%` : "—"}
+            trend={topGainer && topGainer.price_change_percentage_24h > 0 ? "up" : "down"}
             icon={<TrendingUp className="w-5 h-5" />}
             delay={0.2}
           />

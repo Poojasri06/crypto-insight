@@ -55,10 +55,10 @@ export function CryptoTable({ data, isLoading }: CryptoTableProps) {
                   </div>
                 </td>
                 <td className="p-4 text-right font-mono text-sm">
-                  {new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(item.current_price)}
+                  {new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(item.current_price_usd)}
                 </td>
                 <td className="p-4 text-right font-mono text-sm text-muted-foreground">
-                  {new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(item.price_inr)}
+                  {new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(item.current_price_inr)}
                 </td>
                 <td className="p-4 text-right">
                   <div className={cn(
@@ -72,19 +72,19 @@ export function CryptoTable({ data, isLoading }: CryptoTableProps) {
                   </div>
                 </td>
                 <td className="p-4 text-right font-mono text-sm text-muted-foreground hidden md:table-cell">
-                  ${(item.market_cap / 1e9).toFixed(2)}B
+                  ${(item.market_cap_usd / 1e9).toFixed(2)}B
                 </td>
                 <td className="p-4 pr-6 text-right">
                   <Badge 
                     variant="outline" 
                     className={cn(
                       "border-0 font-normal",
-                      item.sentiment === "Positive" ? "bg-green-500/20 text-green-400 hover:bg-green-500/30" :
-                      item.sentiment === "Negative" ? "bg-red-500/20 text-red-400 hover:bg-red-500/30" :
+                      item.sentiment === "positive" ? "bg-green-500/20 text-green-400 hover:bg-green-500/30" :
+                      item.sentiment === "negative" ? "bg-red-500/20 text-red-400 hover:bg-red-500/30" :
                       "bg-gray-500/20 text-gray-400 hover:bg-gray-500/30"
                     )}
                   >
-                    {item.sentiment}
+                    {item.sentiment.charAt(0).toUpperCase() + item.sentiment.slice(1)}
                   </Badge>
                 </td>
               </motion.tr>

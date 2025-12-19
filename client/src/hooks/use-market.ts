@@ -6,12 +6,14 @@ export const marketItemSchema = z.object({
   id: z.string(),
   name: z.string(),
   symbol: z.string(),
-  current_price: z.number(),
-  price_inr: z.number(),
+  image: z.string().optional(),
+  current_price_usd: z.number(),
+  current_price_inr: z.number(),
   price_change_percentage_24h: z.number(),
-  market_cap: z.number(),
-  sentiment: z.enum(["Positive", "Neutral", "Negative"]),
-  sentiment_score: z.number().optional(), // 0-100
+  market_cap_usd: z.number(),
+  sentiment: z.enum(["positive", "neutral", "negative"]),
+  sentiment_score: z.number(),
+  last_updated: z.string(),
 });
 
 export type MarketItem = z.infer<typeof marketItemSchema>;
