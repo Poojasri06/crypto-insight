@@ -1,0 +1,164 @@
+op Navigation Bar (Like Your Reference)
+🔹 Left Side
+
+Project Logo / Name
+Example: CryptoPulse – Real-Time Market Analytics
+
+🔹 Center Tabs
+
+Top
+
+Trending
+
+Gainers
+
+Most Active
+
+Sentiment View
+
+Compare
+
+📌 These are filters, not predictions.
+
+🔹 Right Side
+
+🌙 Light / Dark Mode
+
+Currency Toggle: USD | INR
+
+📊 3. Market Overview Cards (Row of Intelligence)
+
+This is the WOW section at the top.
+
+🧩 Card 1: Total Market Overview
+
+Total Market Cap (Live)
+
+% Change (24h)
+
+Small sparkline chart
+
+🧩 Card 2: Top Coin Snapshot
+
+Bitcoin Price (Live)
+
+ETH Price (Live)
+
+INR Converted Value
+
+🧩 Card 3: Market Sentiment Index
+
+Fear 😨 | Neutral 😐 | Greed 😄
+
+Based on aggregated sentiment, not prediction
+
+🧩 Card 4: Market Activity Indicator
+
+High / Medium / Low Volatility
+
+Derived from historical price movement
+
+🧩 Card 5: Volume Pulse
+
+Total 24h Volume
+
+Visual bar indicator
+
+💡 You can literally explain each card in your viva.
+
+💬 4. Insight / Question Bar (Very Smart Addition)
+
+Inspired by:
+
+“Why is the market up today?”
+
+You can add clickable insight chips like:
+
+“Why did Bitcoin move today?”
+
+“Which coins have high sentiment activity?”
+
+“Which assets show high volatility?”
+
+“What is the overall market mood?”
+
+📌 Clicking opens:
+
+A small explanation panel
+
+Charts + sentiment summary
+
+NO future claims
+
+This screams analysis + explainability.
+
+📋 5. Main Crypto Data Table (Core Section)
+
+This is your main deliverable.
+
+Columns (Guide-Safe)
+
+Rank
+
+Coin Name
+
+Price (Live)
+
+Price (INR)
+
+1h %
+
+24h %
+
+7d %
+
+Market Cap
+
+Volume (24h)
+
+Sentiment Score
+
+Trend Sparkline (Past 7 days)
+
+📌 Add:
+
+Sorting (by price, volume, sentiment)
+
+Filters (Top gainers, High sentiment)
+
+🧠 6. Advanced Enhancements (Optional but Powerful)
+🔥 A. Price vs Sentiment View
+
+Dual chart:
+
+Line → Price
+
+Bar → Sentiment
+
+Date range selector
+
+🔥 B. Crypto Comparison Panel
+
+Select Coin A vs Coin B
+
+Compare:
+
+Price
+
+Volume
+
+Sentiment
+
+Volatility
+
+🔥 C. Market Mood Summary Card
+
+“Overall Market Mood: Moderately Positive”
+
+Generated from sentiment aggregation
+
+🔥 D. Alerts (Awareness Only)
+
+Price crosses user-set level
+
+Sudden sentiment spike/drop
