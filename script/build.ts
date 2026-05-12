@@ -1,6 +1,8 @@
 import { build as esbuild } from "esbuild";
 import { build as viteBuild } from "vite";
 import { rm, readFile } from "fs/promises";
+import path from "path";
+import fs from "fs";
 
 // server deps to bundle to reduce openat(2) syscalls
 // which helps cold start times
@@ -46,6 +48,30 @@ async function buildAll() {
   ];
   const externals = allDeps.filter((dep) => !allowlist.includes(dep));
 
+  // plugin to resolve imports that use the `@shared/*` alias used across the repo
+  const aliasPlugin = {
+    name: "alias-plugin",
+    setup(build: any) {
+      build.onResolve({ filter: /^@shared(?:\/.*)?$/ }, (args: any) => {
+        const rel = args.path === "@shared" ? "." : args.path.replace(/^@shared\//, "");
+        const base = path.resolve(process.cwd(), "shared", rel);
+        // If the path already has an extension, return it directly if it exists
+        if (path.extname(base)) {
+          if (fs.existsSync(base)) return { path: base };
+        } else {
+          // try common extensions
+          const exts = [".ts", ".tsx", ".js", ".mjs", ".cjs"];
+          for (const ext of exts) {
+            const p = base + ext;
+            if (fs.existsSync(p)) return { path: p };
+          }
+        }
+        // fallback to the base path (esbuild will try adding extensions)
+        return { path: base };
+      });
+    },
+  };
+
   await esbuild({
     entryPoints: ["server/index.ts"],
     platform: "node",
@@ -57,6 +83,7 @@ async function buildAll() {
     },
     minify: true,
     external: externals,
+    plugins: [aliasPlugin],
     logLevel: "info",
   });
 }
